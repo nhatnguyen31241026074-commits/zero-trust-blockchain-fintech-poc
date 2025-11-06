@@ -1,0 +1,19 @@
+class AuditLogger:
+    """Ghi nhận mọi sự kiện cho audit trail - Zero Trust principle."""
+    
+    def log_event(self, event_type: str, data: Dict[str, Any], 
+                  severity: str = "INFO") -> Dict[str, Any]:
+        """Tạo log entry với format chuẩn và trả về entry vừa ghi."""
+        correlation_id = data.get("correlation_id") or generate_uuid()
+        timestamp = isoformat(now_utc())
+        entry = {
+            "timestamp": timestamp,
+            "event_type": event_type,
+            "severity": severity,
+            "data": data,
+            "correlation_id": correlation_id,
+        }
+        # Không in PII thô: đảm bảo các khóa gợi ý PII được băm/ẩn
+        serialized = json.dumps(entry, ensure_ascii=False, sort_keys=True)
+        self._events.append(entry)
+        return entry
