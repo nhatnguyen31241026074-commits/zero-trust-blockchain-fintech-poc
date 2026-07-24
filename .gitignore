@@ -1,0 +1,13 @@
+# Virtual environments (do NOT commit — the current repo tracks .venv with .exe binaries)
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

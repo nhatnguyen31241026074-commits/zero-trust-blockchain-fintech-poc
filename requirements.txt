@@ -1,0 +1,5 @@
+# This project uses the Python standard library only (Python 3.12).
+# No third-party packages are required to run either entry point.
+#
+# (The old README listed numpy / pandas / scikit-learn / torch — none are imported.
+#  If you later add real ML, pin the libraries here.)
